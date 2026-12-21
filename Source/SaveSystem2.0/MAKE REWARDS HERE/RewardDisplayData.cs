@@ -155,6 +155,9 @@ public static class RewardDisplayData
             case nameof(Trails.SnowTrail2023):
                 reward.WithDisplay("|cff6c9effSnow Trail|r", "Obtained by playing this map during the Christmas holidays :)");
                 break;
+            case nameof(Trails.SnowTrail):
+                reward.WithDisplay("|cffcfe8ffSnowfall Trail|r", "Obtained by playing this map during the Christmas holidays.");
+                break;
 
             // ## Nitros ##########################################################
             case nameof(Nitros.Nitro):
@@ -192,6 +195,9 @@ public static class RewardDisplayData
                     "|cffff0000P|r|cffed0711a|r|cffdb0e23t|r|cffc91535r|r|cffb71c47i|r|cffa4235ao|r|cff922a6ct|r|cff80317ei|r|cff6e3890c|r|cff5c3fa2 |r|cff4947b5L|r|cff374ec7i|r|cff2555d9g|r|cff135cebh|r|cff0063fet|r",
                     "Obtained by reaching the end for Round 5 on |cff800000Impossible|r difficulty in under |cffffff0016 minutes and 35 seconds|r of total game time.");
                 break;
+            case nameof(Nitros.LightningSpeed):
+                reward.WithDisplay("|cff9fe6ffLightning Speed|r", "Obtained by finishing a round in the time below or faster:\n|cffffff00Round 1|r  -  |cff9fe6ff1:50|r\n|cffffff00Round 2|r  -  |cff9fe6ff1:55|r\n|cffffff00Round 3|r  -  |cff9fe6ff2:00|r\n|cffffff00Round 4|r  -  |cff9fe6ff2:05|r\n|cffffff00Round 5|r  -  |cff9fe6ff2:10|r");
+                break;
 
             // ## Windwalks ##########################################################
             case nameof(Windwalks.WWBlood):
@@ -218,20 +224,52 @@ public static class RewardDisplayData
 
             // ## Deathless ##########################################################
             case nameof(Deathless.NormalDeathless1):
-                reward.WithDisplay("|cffd45e19Deathless Fire I|r", "Obtained by reaching all |cffffff0014 safezones|r on |cffffff00Normal|r for |cffffff00Round 1|r without dying.");
+                reward.WithDisplay("|cffd45e19Deathless Fire I|r", "Obtained by reaching all |cffffff0014 safezones|r on |cffffff00Normal+|r for |cffffff00Round 1|r without dying.");
                 break;
             case nameof(Deathless.NormalDeathless2):
-                reward.WithDisplay("|cff008000Deathless Fire II|r", "Obtained by reaching all |cffffff0014 safezones|r on |cffffff00Normal|r for |cffffff00Round 2|r without dying.");
+                reward.WithDisplay("|cff008000Deathless Fire II|r", "Obtained by reaching all |cffffff0014 safezones|r on |cffffff00Normal+|r for |cffffff00Round 2|r without dying.");
                 break;
             case nameof(Deathless.NormalDeathless3):
-                reward.WithDisplay("|cffffff00Deathless Fire III|r", "Obtained by reaching all |cffffff0014 safezones|r on |cffffff00Normal|r for |cffffff00Round 3|r without dying.");
+                reward.WithDisplay("|cffffff00Deathless Fire III|r", "Obtained by reaching all |cffffff0014 safezones|r on |cffffff00Normal+|r for |cffffff00Round 3|r without dying.");
                 break;
             case nameof(Deathless.NormalDeathless4):
-                reward.WithDisplay("|cffff0000Deathless Fire IV|r", "Obtained by reaching all |cffffff0014 safezones|r on |cffffff00Normal|r for |cffffff00Round 4|r without dying.");
+                reward.WithDisplay("|cffff0000Deathless Fire IV|r", "Obtained by reaching all |cffffff0014 safezones|r on |cffffff00Normal+|r for |cffffff00Round 4|r without dying.");
                 break;
             case nameof(Deathless.NormalDeathless5):
-                reward.WithDisplay("|cff00ff00Deathless Fire V|r", "Obtained by reaching all |cffffff0014 safezones|r on |cffffff00Normal|r for |cffffff00Round 5|r without dying.");
+                reward.WithDisplay("|cff00ff00Deathless Fire V|r", "Obtained by reaching all |cffffff0014 safezones|r on |cffffff00Normal+|r for |cffffff00Round 5|r without dying.");
                 break;
+            case nameof(Deathless.HardDeathless1):
+                reward.WithDisplay("|cff59a6ffDeathless Frost I|r", "Obtained by reaching all |cffffff0014 safezones|r on |cffff0000Hard+|r for |cffffff00Round 1|r without dying.");
+                break;
+            case nameof(Deathless.HardDeathless2):
+                reward.WithDisplay("|cff00e6e6Deathless Frost II|r", "Obtained by reaching all |cffffff0014 safezones|r on |cffff0000Hard+|r for |cffffff00Round 2|r without dying.");
+                break;
+            case nameof(Deathless.HardDeathless3):
+                reward.WithDisplay("|cff7a7affDeathless Frost III|r", "Obtained by reaching all |cffffff0014 safezones|r on |cffff0000Hard+|r for |cffffff00Round 3|r without dying.");
+                break;
+            case nameof(Deathless.HardDeathless4):
+                reward.WithDisplay("|cff1a99ffDeathless Frost IV|r", "Obtained by reaching all |cffffff0010 safezones|r on |cffff0000Hard+|r for |cffffff00Round 4|r without dying.");
+                break;
+            case nameof(Deathless.HardDeathless5):
+                reward.WithDisplay("|cffb3a0ffDeathless Frost V|r", "Obtained by reaching all |cffffff006 safezones|r on |cffff0000Hard+|r for |cffffff00Round 5|r without dying.");
+                break;
+
+            case nameof(Deathless.ImpossibleDeathless1):
+                reward.WithDisplay("|cff9933ffDeathless Void I|r", "Obtained by reaching all |cffffff0014 safezones|r on |cff960000Impossible+|r for |cffffff00Round 1|r without dying.");
+                break;
+            case nameof(Deathless.ImpossibleDeathless2):
+                reward.WithDisplay("|cffff33ccDeathless Void II|r", "Obtained by reaching all |cffffff0014 safezones|r on |cff960000Impossible+|r for |cffffff00Round 2|r without dying.");
+                break;
+            case nameof(Deathless.ImpossibleDeathless3):
+                reward.WithDisplay("|cff8040ffDeathless Void III|r", "Obtained by reaching all |cffffff0014 safezones|r on |cff960000Impossible+|r for |cffffff00Round 3|r without dying.");
+                break;
+            case nameof(Deathless.ImpossibleDeathless4):
+                reward.WithDisplay("|cffffbf33Deathless Void IV|r", "Obtained by reaching all |cffffff0010 safezones|r on |cff960000Impossible+|r for |cffffff00Round 4|r without dying.");
+                break;
+            case nameof(Deathless.ImpossibleDeathless5):
+                reward.WithDisplay("|cffe6ffffDeathless Void V|r", "Obtained by reaching all |cffffff006 safezones|r on |cff960000Impossible+|r for |cffffff00Round 5|r without dying.");
+                break;
+
             case nameof(Deathless.NormalTeamDeathless):
                 reward.WithDisplay("|cffd47325Normal Team Deathless|r", "Obtained by completeing the team deathless challenge on |cffffff00Normal+|r.");
                 break;

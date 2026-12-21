@@ -435,6 +435,7 @@ public static class MockDataGenerator
         rewards.Trails.YellowLightning = _random.Next(0, 2);
         rewards.Trails.GreenLightning = _random.Next(0, 2);
         rewards.Trails.SnowTrail2023 = _random.Next(0, 2);
+        rewards.Trails.SnowTrail = _random.Next(0, 2);
 
         // Windwalks
         rewards.Windwalks.WWBlood = _random.Next(0, 2);
@@ -451,7 +452,7 @@ public static class MockDataGenerator
         rewards.Tournament.VioletWings = _random.Next(0, 2);
         rewards.Tournament.VioletAura = _random.Next(0, 2);
         rewards.Tournament.PenguinSkin = _random.Next(0, 2);
-        rewards.Tournament.LightningSpeed = _random.Next(0, 2) == 1 ? 1 : -1;
+        rewards.Nitros.LightningSpeed = _random.Next(0, 2);
 
         // Deathless
         rewards.Deathless.NormalDeathless1 = _random.Next(0, 2);
