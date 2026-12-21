@@ -1,6 +1,6 @@
 ﻿public class Stealth : Affix
 {
-    private const int AFFIX_ABILITY = Constants.ABILITY_GHOSTAFFIX;
+    private const int STEALTH_ALPHA = 60;
 
     public Stealth(Wolf unit) : base(unit)
     {
@@ -9,13 +9,13 @@
 
     public override void Apply()
     {
-        Unit.Unit.AddAbility(AFFIX_ABILITY);
+        Unit.Unit.SetVertexColor(150, 120, 255, STEALTH_ALPHA);
         base.Apply();
     }
 
     public override void Remove()
     {
-        Unit.Unit.RemoveAbility(AFFIX_ABILITY);
+        Unit.Unit.SetVertexColor(150, 120, 255, 255);
         base.Remove();
     }
 

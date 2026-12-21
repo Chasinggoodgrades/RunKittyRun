@@ -62,25 +62,10 @@ public static class DeathlessChallenges
 
     private static void AwardBasedOnDifficulty(player player)
     {
-        var difficulty = (DifficultyLevel)DifficultyConfig.GetEffectiveDifficultyValue();
+        var difficulty = DifficultyConfig.GetEffectiveDifficultyValue();
         NormalDeathlessAward(player);
-        /*        switch (difficulty)
-                {
-                    case DifficultyLevel.Normal:
-                        NormalDeathlessAward(player);
-                        break;
-
-                    case DifficultyLevel.Hard:
-                        HardDeathlessAward(player);
-                        break;
-
-                    case DifficultyLevel.Impossible:
-                        ImpossibleDeathlessAward(player);
-                        break;
-
-                    default:
-                        throw new ArgumentOutOfRangeException();
-                }*/
+        if (difficulty >= (int)DifficultyLevel.Hard) HardDeathlessAward(player);
+        if (difficulty >= (int)DifficultyLevel.Impossible) ImpossibleDeathlessAward(player);
     }
 
     private static void NormalDeathlessAward(player player)

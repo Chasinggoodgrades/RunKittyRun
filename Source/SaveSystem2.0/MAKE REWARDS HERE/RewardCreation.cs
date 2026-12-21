@@ -140,6 +140,7 @@ public static class RewardCreation
         AddReward(nameof(awardsSorted.Nitros.EmeraldLight), Constants.ABILITY_TRAIL_EMERALDLIGHT, "origin", "EmeraldLight.mdx", RewardType.Nitros);
         AddReward(nameof(awardsSorted.Nitros.VioletLight), Constants.ABILITY_TRAIL_VIOLETLIGHT, "origin", "VioletLight.mdx", RewardType.Nitros);
         AddReward(nameof(awardsSorted.Nitros.PatrioticLight), Constants.ABILITY_TRAIL_PATRIOTICLIGHT, "origin", "PatrioticLight.mdx", RewardType.Nitros);
+        AddReward(nameof(awardsSorted.Nitros.LightningSpeed), Constants.ABILITY_NITRO_LIGHTNINGSPEED, "origin", "war3mapImported\\LightningSpeed.mdx", RewardType.Nitros);
 
         // Lightning
         AddReward(nameof(awardsSorted.Trails.BlueLightning), Constants.ABILITY_TRAIL_LIGHTNINGBLUE, "origin", "war3mapImported\\GreatElderHydraLightningOrbV3.mdx", RewardType.Trails, nameof(stats.Saves), 2000);
@@ -147,7 +148,6 @@ public static class RewardCreation
         AddReward(nameof(awardsSorted.Trails.PurpleLightning), Constants.ABILITY_TRAIL_LIGHTNINGPURPLE, "origin", "war3mapImported\\PurpleLightning.mdx", RewardType.Trails);
         AddReward(nameof(awardsSorted.Trails.YellowLightning), Constants.ABILITY_TRAIL_LIGHTNINGYELLOW, "origin", "war3mapImported\\YellowLightning.mdx", RewardType.Trails);
         AddReward(nameof(awardsSorted.Trails.GreenLightning), Constants.ABILITY_TRAIL_LIGHTNINGGREEN, "origin", "war3mapImported\\GreenLightning.mdx", RewardType.Trails);
-        // AddReward(nameof(awardsSorted.Tournament.LightningSpeed), Constants.ABILITY_AURA_BUTTERFLY, "origin", "lightning_shield.mdx", RewardType.Tournament);
 
         // WindWalks
         AddReward(nameof(awardsSorted.Windwalks.WWBlood), Constants.ABILITY_WW_BLOOD, "chest", "war3mapImported\\Windwalk Blood.mdx", RewardType.Windwalks);
@@ -163,6 +163,20 @@ public static class RewardCreation
         AddReward(nameof(awardsSorted.Deathless.NormalDeathless3), Constants.ABILITY_DEATHLESS_FIRE_1_03, "origin", "war3mapImported\\Deathless3.mdx", RewardType.Deathless);
         AddReward(nameof(awardsSorted.Deathless.NormalDeathless4), Constants.ABILITY_DEATHLESS_FIRE_1_04, "origin", "war3mapImported\\Deathless4.mdx", RewardType.Deathless);
         AddReward(nameof(awardsSorted.Deathless.NormalDeathless5), Constants.ABILITY_DEATHLESS_FIRE_1_05, "origin", "war3mapImported\\Deathless5.mdx", RewardType.Deathless);
+
+        // Deathless Frost (Hard)
+        AddReward(nameof(awardsSorted.Deathless.HardDeathless1), Constants.ABILITY_DEATHLESS_FROST_2_01, "origin", "war3mapImported\\DeathlessHard1.mdx", RewardType.Deathless);
+        AddReward(nameof(awardsSorted.Deathless.HardDeathless2), Constants.ABILITY_DEATHLESS_FROST_2_02, "origin", "war3mapImported\\DeathlessHard2.mdx", RewardType.Deathless);
+        AddReward(nameof(awardsSorted.Deathless.HardDeathless3), Constants.ABILITY_DEATHLESS_FROST_2_03, "origin", "war3mapImported\\DeathlessHard3.mdx", RewardType.Deathless);
+        AddReward(nameof(awardsSorted.Deathless.HardDeathless4), Constants.ABILITY_DEATHLESS_FROST_2_04, "origin", "war3mapImported\\DeathlessHard4.mdx", RewardType.Deathless);
+        AddReward(nameof(awardsSorted.Deathless.HardDeathless5), Constants.ABILITY_DEATHLESS_FROST_2_05, "origin", "war3mapImported\\DeathlessHard5.mdx", RewardType.Deathless);
+
+        // Deathless Void (Impossible)
+        AddReward(nameof(awardsSorted.Deathless.ImpossibleDeathless1), Constants.ABILITY_DEATHLESS_VOID_3_01, "origin", "war3mapImported\\DeathlessImpossible1.mdx", RewardType.Deathless);
+        AddReward(nameof(awardsSorted.Deathless.ImpossibleDeathless2), Constants.ABILITY_DEATHLESS_VOID_3_02, "origin", "war3mapImported\\DeathlessImpossible2.mdx", RewardType.Deathless);
+        AddReward(nameof(awardsSorted.Deathless.ImpossibleDeathless3), Constants.ABILITY_DEATHLESS_VOID_3_03, "origin", "war3mapImported\\DeathlessImpossible3.mdx", RewardType.Deathless);
+        AddReward(nameof(awardsSorted.Deathless.ImpossibleDeathless4), Constants.ABILITY_DEATHLESS_VOID_3_04, "origin", "war3mapImported\\DeathlessImpossible4.mdx", RewardType.Deathless);
+        AddReward(nameof(awardsSorted.Deathless.ImpossibleDeathless5), Constants.ABILITY_DEATHLESS_VOID_3_05, "origin", "war3mapImported\\DeathlessImpossible5.mdx", RewardType.Deathless);
 
         // Team Deathless
         AddReward(nameof(awardsSorted.Deathless.NormalTeamDeathless), Constants.ABILITY_NORMAL_TEAM_DEATHLESS, "origin", "war3mapImported\\NormalTeamDeathless.mdx", RewardType.Deathless);
@@ -182,5 +196,6 @@ public static class RewardCreation
         // Holiday
         AddReward(nameof(awardsSorted.Wings.SnowWings2023), Constants.ABILITY_HOLIDAY_WINGS_C2023, "chest", "war3mapImported\\SnowflakeWings.mdx", RewardType.Wings);
         AddReward(nameof(awardsSorted.Trails.SnowTrail2023), Constants.ABILITY_HOLIDAY_TRAIL_C2023, "origin", "war3mapImported\\snowtrail.mdx", RewardType.Trails);
+        AddReward(nameof(awardsSorted.Trails.SnowTrail), Constants.ABILITY_TRAIL_SNOWTRAIL, "origin", "SnowTrail.mdx", RewardType.Trails);
     }
 }

@@ -49,13 +49,71 @@ public static class AwardManager
         }
 
 
-        // ex: PurpleFire should be Purple Fire
-        var awardFormatted = Utility.FormatAwardName(award);
         if (earnedPrompt)
         {
-            Utility.TimedTextToAllPlayers(5.0f, $"{Colors.PlayerNameColored(player)} has earned {Colors.COLOR_YELLOW}{awardFormatted}.|r");
+            QueueEarnedMessage(player, reward, award);
             awardsList.Add(award);
         }
+    }
+
+    // Awards that land within a short window are folded into one announcement (1 line, or 2 for big batches).
+    private const float EARNED_BATCH_SECONDS = 1.5f;
+    private const int EARNED_INLINE_MAX = 3;
+    private static readonly List<string>[] pendingEarned = new List<string>[32];
+    private static readonly timer[] earnedTimers = new timer[32];
+
+    private static void QueueEarnedMessage(player player, Reward reward, string award)
+    {
+        var id = player.Id;
+        var name = reward.GetRewardName();
+        // ex: PurpleFire should be Purple Fire (fallback if the ability has no tooltip)
+        if (string.IsNullOrEmpty(name)) name = Utility.FormatAwardName(award);
+
+        var list = pendingEarned[id];
+        if (list == null)
+        {
+            list = new List<string>();
+            pendingEarned[id] = list;
+        }
+        list.Add($"{Colors.COLOR_YELLOW}{name}|r");
+
+        if (earnedTimers[id] != null) return; // a message is already counting down; this award joins it.
+        var t = timer.Create();
+        earnedTimers[id] = t;
+        t.Start(EARNED_BATCH_SECONDS, false, () =>
+        {
+            earnedTimers[id] = null;
+            t.Dispose();
+            FlushEarnedMessage(player);
+        });
+    }
+
+    private static void FlushEarnedMessage(player player)
+    {
+        var list = pendingEarned[player.Id];
+        if (list == null || list.Count == 0) return;
+
+        var who = Colors.PlayerNameColored(player);
+        if (list.Count == 1)
+        {
+            Utility.TimedTextToAllPlayers(5.0f, $"{who} has earned {list[0]}.");
+        }
+        else if (list.Count <= EARNED_INLINE_MAX)
+        {
+            var names = list[0];
+            for (int i = 1; i < list.Count; i++)
+                names += (i == list.Count - 1 ? " and " : ", ") + list[i];
+            Utility.TimedTextToAllPlayers(5.0f, $"{who} has earned {names}.");
+        }
+        else
+        {
+            var names = list[0];
+            for (int i = 1; i < list.Count; i++)
+                names += ", " + list[i];
+            Utility.TimedTextToAllPlayers(5.0f, $"{who} has earned {list.Count} rewards!");
+            Utility.TimedTextToAllPlayers(5.0f, names);
+        }
+        list.Clear();
     }
 
     /// <summary>

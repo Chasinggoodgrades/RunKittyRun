@@ -1,4 +1,5 @@
-﻿using WCSharp.Api;
+﻿using System;
+using WCSharp.Api;
 
 public static class Challenges
 {
@@ -58,6 +59,19 @@ public static class Challenges
         if (!DifficultyConfig.MeetsDifficultyRequirement(DifficultyLevel.Impossible)) return;
         if (GameoverUtil.GetOverallGameTime() > 995) return; // Formally 20 mins, now 16:35 and awards to all players.
         AwardManager.GiveRewardAll(nameof(Globals.GAME_AWARDS_SORTED.Nitros.PatrioticLight));
+    }
+
+    // Lightning Speed: finish the round in this many whole seconds or less (Math.Floor, so 1:50.9 still counts as 1:50).
+    // Index = round: R1 1:50, R2 1:55, R3 2:00, R4 2:05, R5 2:10.
+    private static readonly int[] LIGHTNING_SPEED_SECONDS = { 0, 110, 115, 120, 125, 130 };
+
+    public static void LightningSpeed(Kitty kitty)
+    {
+        var round = DifficultyConfig.GetVirtualRound(Globals.ROUND); // Progressive R1/R2/R3 count as R3/R4/R5.
+        if (round < 1 || round >= LIGHTNING_SPEED_SECONDS.Length) return;
+        if (Safezone.CountHitSafezones(kitty.Player) <= 12) return; // must reach the end on their own, same rule as nitro.
+        if ((int)Math.Floor(GameTimer.RoundTime[Globals.ROUND]) > LIGHTNING_SPEED_SECONDS[round]) return;
+        AwardManager.GiveReward(kitty.Player, nameof(Globals.GAME_AWARDS_SORTED.Nitros.LightningSpeed));
     }
 
     public static void ButterflyAura(player player)

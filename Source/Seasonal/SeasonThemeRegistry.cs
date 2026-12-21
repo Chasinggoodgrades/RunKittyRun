@@ -121,10 +121,11 @@ public static class SeasonThemeRegistry
             WeatherEffect = WeatherEffects.Snow,
             TimeOfDay = 23f,
             MinimapTexture = "snowMap.blp",
-            FreebieAnnouncement = $"{Colors.COLOR_YELLOW}Special thanks to everyone for playing this holiday season! All players have been awarded the snow trail and snow wings from 2023 :){Colors.COLOR_RESET}",
+            FreebieAnnouncement = $"{Colors.COLOR_YELLOW}Special thanks to everyone for playing this holiday season! All players have been awarded the new Snowfall Trail, plus the snow trail and snow wings from 2023 :){Colors.COLOR_RESET}",
             FreebieRewardNames = new[]
             {
                 nameof(Globals.GAME_AWARDS_SORTED.Trails.SnowTrail2023),
+                nameof(Globals.GAME_AWARDS_SORTED.Trails.SnowTrail),
                 nameof(Globals.GAME_AWARDS_SORTED.Wings.SnowWings2023),
             },
         };

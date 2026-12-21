@@ -53,8 +53,8 @@ public class SoloDeathTimer
             var lastCheckpoint = Globals.SAFE_ZONES[kitty.CurrentSafeZone];
             var x = lastCheckpoint.Rect_.CenterX;
             var y = lastCheckpoint.Rect_.CenterY;
+            kitty.Circle.Unit.SetPosition(x, y);
             kitty.ReviveKitty();
-            kitty.Unit.SetPosition(x, y);
             if (Player.IsLocal) PanCameraToTimed(x, y, 0.00f);
             CameraUtil.RelockCamera(Player);
             Dispose();

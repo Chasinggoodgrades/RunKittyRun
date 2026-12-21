@@ -38,6 +38,7 @@ public static class FinalSafezone
             Challenges.WhiteFire(player);
             Challenges.GreenLightning(player);
             Challenges.PatrioticLight(kitty);
+            Challenges.LightningSpeed(kitty);
             TeamDeathless.PrestartingEvent();
             NoKittyLeftBehind.CheckChallenge();
             kitty.CurrentStats.RoundFinished = true;
