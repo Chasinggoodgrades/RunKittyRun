@@ -54,6 +54,7 @@ public static class Challenges
 
     public static void PatrioticLight(Kitty kitty)
     {
+        if (AwardManager.ReceivedAwardAlready(kitty.Player, nameof(Globals.GAME_AWARDS_SORTED.Nitros.PatrioticLight))) return; // already given out this game.
         if (!DifficultyConfig.IsVirtualRound(5, 5)) return;
         if (Difficulty.DifficultyValue == (int)DifficultyLevel.Progressive) return;
         if (!DifficultyConfig.MeetsDifficultyRequirement(DifficultyLevel.Impossible)) return;
@@ -156,10 +157,10 @@ public static class Challenges
 
     public static void VioletLight(player player)
     {
-        if (DifficultyConfig.MeetsDifficultyRequirement(DifficultyLevel.Impossible) && !DifficultyConfig.IsProgressive)
-            AwardManager.GiveReward(player, nameof(Globals.GAME_AWARDS_SORTED.Nitros.VioletLight));
-        else if (DifficultyConfig.IsProgressive && DifficultyConfig.GetVirtualRound(Globals.ROUND) >= 5)
-            AwardManager.GiveReward(player, nameof(Globals.GAME_AWARDS_SORTED.Nitros.VioletLight));
+        // Round 5 only (Progressive R3 counts as R5). This is also called from the Round 3 nitro for Progressive, so the round check has to live here.
+        if (DifficultyConfig.GetVirtualRound(Globals.ROUND) < 5) return;
+        if (!DifficultyConfig.MeetsDifficultyRequirement(DifficultyLevel.Impossible)) return;
+        AwardManager.GiveReward(player, nameof(Globals.GAME_AWARDS_SORTED.Nitros.VioletLight));
     }
 
     public static void TemperedAura()

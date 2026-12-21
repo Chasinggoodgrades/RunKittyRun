@@ -1,6 +1,6 @@
 ﻿public class Stealth : Affix
 {
-    private const int STEALTH_ALPHA = 60;
+    private const int STEALTH_ALPHA = 90;
 
     public Stealth(Wolf unit) : base(unit)
     {

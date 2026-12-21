@@ -16,14 +16,15 @@ public static class AwardManager
     /// <param name="player">The Player</param>
     /// <param name="award">The Awards.{award} that you're handing out.</param>
     /// <param name="earnedPrompt">Whether or not to show the player has earned prompt or not.</param>
-    public static void GiveReward(player player, string award, bool earnedPrompt = true)
+    /// <returns>True only if the award was newly given; false if they already had it, can't earn it, or it doesn't exist.</returns>
+    public static bool GiveReward(player player, string award, bool earnedPrompt = true)
     {
         // Check if the player already has the award
-        if (!Globals.ALL_KITTIES[player].CanEarnAwards) return;
+        if (!Globals.ALL_KITTIES[player].CanEarnAwards) return false;
         var awardsList = Globals.ALL_KITTIES[player].CurrentStats.ObtainedAwards;
 
         if (awardsList.Contains(award))
-            return;
+            return false;
 
         var saveData = Globals.ALL_KITTIES[player].SaveData;
         var reward = RewardsManager.Rewards.Find(x => x.SystemRewardName() == award.ToString());
@@ -31,7 +32,7 @@ public static class AwardManager
         if (reward == null)
         {
             Console.WriteLine("Reward not found.");
-            return;
+            return false;
         }
 
         RewardHelper.UpdateNestedProperty(saveData.GameAwardsSorted, reward.TypeSorted, award, 1);
@@ -50,10 +51,9 @@ public static class AwardManager
 
 
         if (earnedPrompt)
-        {
             QueueEarnedMessage(player, reward, award);
-            awardsList.Add(award);
-        }
+        awardsList.Add(award); // always recorded, so nothing re-awards (or re-announces) it again this game.
+        return true;
     }
 
     // Awards that land within a short window are folded into one announcement (1 line, or 2 for big batches).
@@ -124,9 +124,12 @@ public static class AwardManager
     {
         var color = Colors.COLOR_YELLOW_ORANGE;
         var rewardColor = Colors.COLOR_YELLOW;
+        var anyoneNew = false;
         foreach (var player in Globals.ALL_PLAYERS)
-            GiveReward(player, award, false);
-        if (earnedPrompt)
+        {
+            if (GiveReward(player, award, false)) anyoneNew = true;
+        }
+        if (earnedPrompt && anyoneNew)
             Utility.TimedTextToAllPlayers(5.0f, $"{color}Congratulations! Everyone has earned|r {rewardColor}{Utility.FormatAwardName(award)}.|r");
     }
 
