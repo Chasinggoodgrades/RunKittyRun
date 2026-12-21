@@ -45,5 +45,15 @@ public class KittyData
         if (data.Windwalks.WWDivine < 0) data.Windwalks.WWDivine = 0;
         if (data.Windwalks.WWViolet < 0) data.Windwalks.WWViolet = 0;
         if (data.Nitros.PatrioticLight < 0) data.Nitros.PatrioticLight = 0;
+        if (data.Deathless.HardDeathless1 < 0) data.Deathless.HardDeathless1 = 0;
+        if (data.Deathless.HardDeathless2 < 0) data.Deathless.HardDeathless2 = 0;
+        if (data.Deathless.HardDeathless3 < 0) data.Deathless.HardDeathless3 = 0;
+        if (data.Deathless.HardDeathless4 < 0) data.Deathless.HardDeathless4 = 0;
+        if (data.Deathless.HardDeathless5 < 0) data.Deathless.HardDeathless5 = 0;
+        if (data.Deathless.ImpossibleDeathless1 < 0) data.Deathless.ImpossibleDeathless1 = 0;
+        if (data.Deathless.ImpossibleDeathless2 < 0) data.Deathless.ImpossibleDeathless2 = 0;
+        if (data.Deathless.ImpossibleDeathless3 < 0) data.Deathless.ImpossibleDeathless3 = 0;
+        if (data.Deathless.ImpossibleDeathless4 < 0) data.Deathless.ImpossibleDeathless4 = 0;
+        if (data.Deathless.ImpossibleDeathless5 < 0) data.Deathless.ImpossibleDeathless5 = 0;
     }
 }
